@@ -1,4 +1,5 @@
 
+
 ## mocker-api-json
 
 `mocker-api-json` that creates mocks for REST APIs. It will be helpful when you try to test your application without the actual REST API server.
@@ -58,9 +59,14 @@ mode: 'development',
         target: 'http://test01.test.com:8091/'
       }
     },
-    before(app) {//此处是重点`!!!!!!!!!!!!!!!
+    before(app) {
       //https://www.webpackjs.com/configuration/dev-server/#devserver-before
-      apiMocker.mockServer(app, path.resolve(__dirname, '../mock/index.js'));
+      app.use(apiMocker({
+        dirname: path.resolve(__dirname, '../mock'),
+        baseUrl: 'api/',
+        mock: true,
+        delay: 10
+      }));
     }
   },
 ```
